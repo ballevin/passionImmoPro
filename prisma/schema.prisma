@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Appartement {
+  id    Int    @id(map: "Appartement_pkey") @default(autoincrement())
+  title String
+  ville String
+  prix  Int
+
+  @@map("appartements")
+}
